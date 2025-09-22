@@ -1,0 +1,52 @@
+services:
+  nginx:
+    image: nginx:1.29-alpine
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - notifications # nginx should start after the service it proxies to
+
+  rabbitMQ:
+    image: rabbitmq:management
+    ports:
+      - "5672:5672" # AMQP
+      - "15672:15672" # mgmt UI (http://localhost:15672, guest/guest)
+    # healthcheck:
+    #   test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+    #   interval: 5s
+    #   timeout: 3s
+    #   retries: 10
+
+  db:
+    image: postgres:17-alpine
+    ports:
+      - "5432:5432" # optional; needed only if you want to connect from host tools
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: tal2285903
+      POSTGRES_DB: inventory
+
+  notifications:
+    build: .
+    ports:
+      - "3010:3010"
+    command: npm run dev
+    develop:
+      watch:
+        # Sync source code changes
+        - path: ./dist
+          target: /app
+          action: sync
+        # Rebuild when package.json changes
+        - path: ./package.json
+          target: /app/package.json
+          action: rebuild
+        # Sync TypeScript config changes
+        # - path: ./tsconfig.json
+        #   target: /app/tsconfig.json
+        #   action: sync
+    depends_on:
+      - rabbitMQ
+      - db

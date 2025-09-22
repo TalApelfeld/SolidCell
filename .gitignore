@@ -1,0 +1,23 @@
+cat > .gitignore << 'EOF'
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+dist/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# OAuth credentials and secrets
+client_secret_*.json
+*Oauth*.txt
+*credential*.txt
+*secret*.txt
+EOF

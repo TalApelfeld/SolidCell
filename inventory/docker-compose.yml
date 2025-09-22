@@ -1,0 +1,31 @@
+services:
+  rabbitMQ:
+    image: rabbitmq:management
+    ports:
+      - "5672:5672" # AMQP
+      - "15672:15672" # mgmt UI (http://localhost:15672, guest/guest)
+    # healthcheck:
+    #   test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+    #   interval: 5s
+    #   timeout: 3s
+    #   retries: 10
+
+  db:
+    image: postgres:17-alpine
+    ports:
+      - "5432:5432" # optional; needed only if you want to connect from host tools
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: tal2285903
+      POSTGRES_DB: inventory
+
+  inventory:
+    build: .
+    environment:
+      DATABASE_URL: postgres://postgres:tal2285903@db:5432/inventory
+      AMQP_URL: amqp://guest:guest@rabbitmq:5672/
+    ports:
+      - "3002:3002"
+    depends_on:
+      - db
+      - rabbitMQ

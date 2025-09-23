@@ -86,8 +86,6 @@ services:
     ports:
       - "3002:3002"
     command: npm run dev
-    environment:
-      - SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqeGRvcHVpY2tsaXRhZXN5eWtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0OTY5ODIsImV4cCI6MjA3MzA3Mjk4Mn0.2ZmV3CROMNyDsper9ShqitOcvNRDDdubc68CH87XRLc
     develop:
       watch:
         # Sync source code changes
@@ -127,8 +125,7 @@ services:
     ports:
       - "3001:3001"
     command: npm run dev
-    environment:
-      - SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlvZnVxbmtyZnNwdXdkb2xma2loIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0OTc0NTQsImV4cCI6MjA3MzA3MzQ1NH0.oujjdevmjGJSgbNTOsYBjSGaf2s7plMgkaRrLZbFl-g
+
     develop:
       watch:
         # Sync source code changes

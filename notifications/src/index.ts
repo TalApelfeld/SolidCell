@@ -77,12 +77,12 @@ async function main() {
 
   app.use(express.json());
 
-  app.use(
-    cors({
-      origin: ["http://localhost:5173", "http://10.0.0.11:5173"], // <- no trailing slash
-      credentials: true,
-    })
-  );
+  // app.use(
+  //   cors({
+  //     origin: ["http://localhost:5173", "http://10.0.0.11:5173"], // <- no trailing slash
+  //     credentials: true,
+  //   })
+  // );
 
   app.get("/test", (_req, res) => {
     res.send("<h1> method worked</h1>");

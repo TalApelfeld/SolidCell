@@ -20,7 +20,7 @@ export default function Cases() {
 
   async function getPhoneCases() {
     try {
-      const res = await fetch(`http://${host}:3002/phoneCases`);
+      const res = await fetch(`http://${host}:8000/inventory/phoneCases`);
       const data = await res.json();
       setCases(data);
       console.log(data);

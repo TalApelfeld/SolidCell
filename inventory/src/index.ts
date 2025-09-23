@@ -160,10 +160,6 @@ async function main() {
   app.use("/phones", phonesRouter);
   app.use("/phoneCases", phoneCasesRouter);
 
-  app.get("/health", (req: Request, res: Response) => {
-    res.json({ message: " hello im fine" });
-  });
-
   app.get("/health", (req, res) => {
     res
       .status(200)

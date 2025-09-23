@@ -221,3 +221,23 @@ services:
         # - path: ./tsconfig.json
         #   target: /app/tsconfig.json
         #   action: sync
+
+  auth:
+    build: ./auth
+    ports:
+      - "4000:4000"
+    command: npm run dev
+    develop:
+      watch:
+        # Sync source code changes
+        - path: ./auth/dist
+          target: /app
+          action: sync
+        # Rebuild when package.json changes
+        - path: ./auth/package.json
+          target: /app/package.json
+          action: rebuild
+        # Sync TypeScript config changes
+        # - path: ./tsconfig.json
+        #   target: /app/tsconfig.json
+        #   action: sync

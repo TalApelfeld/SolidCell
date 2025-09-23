@@ -9,14 +9,20 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
-app.use(
-  cors({
-    origin: process.env.CLIENT_ORIGIN,
-    credentials: true,
-  })
-);
+// app.use(
+//   cors({
+//     origin: process.env.CLIENT_ORIGIN,
+//     credentials: true,
+//   })
+// );
 
-// Auth endpoints
+app.get("/health", (req, res) => {
+  res
+    .status(200)
+    .json({ status: "healthy", timestamp: new Date().toISOString() });
+});
+
+//// Auth endpoints
 app.get("/auth/google", startGoogleAuth);
 app.get("/auth/google/callback", handleGoogleCallback);
 
@@ -53,6 +59,7 @@ app.get("/api/orders", requireAuth, (req, res) => {
 });
 
 const port = Number(process.env.PORT ?? 4000);
+
 app.listen(port, "0.0.0.0", () =>
   console.log(`API listening on http://localhost:${port}`)
 );

@@ -9,8 +9,8 @@ export interface ProductCardDTO {
   title: string;
   brand: string;
   images: string[];
-  priceILS: number;
-  salePriceILS?: number;
+  price_ils: number;
+  sale_price_ils?: number;
   rating?: number;
   tags?: string[]; // e.g., 'magsafe', 'kosher'
   compat?: string[]; // e.g., ["iPhone 16", "Galaxy S25"]

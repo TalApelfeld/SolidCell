@@ -1,7 +1,7 @@
 // orders/features/topics.ts
-export const AMQP_URL =
-  // process.env.AMQP_URL ?? "amqp://guest:guest@localhost:5672/";
-  process.env.AMQP_URL ?? "amqp://guest:guest@rabbitMQ:5672/";
+import dotenv from "dotenv";
+dotenv.config({ path: `.env.${process.env.NODE_ENV}` });
+export const AMQP_URL = process.env.AMQP_URL;
 
 export const EX = {
   ORDERS_EVENTS: "orders.events.v1", // topic

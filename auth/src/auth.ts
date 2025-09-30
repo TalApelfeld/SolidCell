@@ -1,4 +1,8 @@
 // Auth implementation with 'openid-client' v6
+import dotenv from "dotenv";
+dotenv.config({
+  path: `.env.${process.env.NODE_ENV}`,
+});
 import * as oidc from "openid-client";
 import type { Request, Response } from "express";
 import jwt from "jsonwebtoken";

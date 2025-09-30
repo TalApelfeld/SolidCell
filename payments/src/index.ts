@@ -1,6 +1,6 @@
 // payments/src/index.ts  (replace topology + consumer wiring)
 import dotenv from "dotenv";
-dotenv.config();
+dotenv.config({ path: `.env.${process.env.NODE_ENV}` });
 
 import express from "express";
 import cors from "cors";
@@ -49,7 +49,7 @@ async function main() {
     ],
   } as const;
 
-  const { conn, ch, publish } = await createBroker(AMQP_URL, topology);
+  const { conn, ch, publish } = await createBroker(AMQP_URL!, topology);
 
   const publishAuthorized = (evt: any, corrId: string) =>
     publish(EX.PAY_EVENTS, RK.AUTHORIZED, evt, {

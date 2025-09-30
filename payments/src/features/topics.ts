@@ -1,9 +1,7 @@
 // payments/features/topics.ts
-export const AMQP_URL =
-  // process.env.AMQP_URL ?? "amqp://guest:guest@localhost:5672/";
-
-  //// need to put the service name as written in the "docker-compose" file
-  process.env.AMQP_URL ?? "amqp://guest:guest@rabbitMQ:5672/";
+import dotenv from "dotenv";
+dotenv.config({ path: `.env.${process.env.NODE_ENV}` });
+export const AMQP_URL = process.env.AMQP_URL;
 
 export const EX = {
   ORDERS_CMDS: "orders.commands.v1", // direct

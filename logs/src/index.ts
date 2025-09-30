@@ -27,7 +27,7 @@ const logger = createLogger({
 app.post("/logs", (req: Request<{}, any, Log>, res: Response) => {
   const { level, message, timestamp, service, userId } = req.body;
 
-  logger.info(`[logs]`, req.body);
+  logger.info(" ", req.body);
 });
 
 app.get("/health", (req, res) => {

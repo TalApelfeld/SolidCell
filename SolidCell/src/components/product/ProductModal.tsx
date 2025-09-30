@@ -24,8 +24,8 @@ export const ProductModal = ({ product, closeModal }: ProductModalProps) => {
   const [activeTab, setActiveTab] = useState("specs");
 
   const hasDiscount =
-    product.salePriceILS && product.salePriceILS < product.priceILS;
-  const displayPrice = product.salePriceILS || product.priceILS;
+    product.sale_price_ils && product.sale_price_ils < product.price_ils;
+  const displayPrice = product.sale_price_ils || product.price_ils;
 
   // if (!isOpen) return null;
 
@@ -115,7 +115,7 @@ export const ProductModal = ({ product, closeModal }: ProductModalProps) => {
                     </span>
                     {hasDiscount && (
                       <span className="text-lg text-gray-500 line-through">
-                        ₪{product.priceILS.toLocaleString()}
+                        ₪{product.price_ils.toLocaleString()}
                       </span>
                     )}
                   </div>

@@ -1,9 +1,13 @@
 import { TrendingUp } from "lucide-react";
-import { mockProducts } from "../../data/products";
 import { ProductCard } from "../product/ProductCard";
+import { ProductDetailDTO } from "../../types";
 
-export default function BestSellers() {
-  const bestSellers = mockProducts
+interface IBestSellersProps {
+  products: ProductDetailDTO[];
+}
+
+export default function BestSellers({ products }: IBestSellersProps) {
+  const bestSellers = products
     .filter((product) => product.rating && product.rating >= 4.5)
     .sort((a, b) => (b.rating || 0) - (a.rating || 0))
     .slice(0, 4);

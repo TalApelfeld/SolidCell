@@ -12,7 +12,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   useEffect(() => {
     api
       .get("/me")
-      .then((r) => setUser(r.data.user))
+      .then((r) => {
+        setUser(r.data.user);
+        console.log(r.data.user);
+      })
       .finally(() => setLoading(false));
   }, []);
 

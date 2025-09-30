@@ -4,8 +4,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "nodemon",
-    "start": "nodemon",
+    "dev": "set NODE_ENV=development&& nodemon",
+    "start": "NODE_ENV=production nodemon",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

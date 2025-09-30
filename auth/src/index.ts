@@ -1,4 +1,7 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+dotenv.config({
+  path: `.env.${process.env.NODE_ENV}`,
+});
 import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";

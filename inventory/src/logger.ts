@@ -9,7 +9,7 @@ export const logger = createLogger({
   transports: [
     // Send logs via HTTP
     new transports.Http({
-      host: "logs",
+      host: `${process.env.LOGS_HOST}`,
       port: 6000,
       path: "/logs",
       headers: {

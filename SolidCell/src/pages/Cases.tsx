@@ -20,7 +20,9 @@ export default function Cases() {
 
   async function getPhoneCases() {
     try {
-      const res = await fetch(`http://${host}:8000/inventory/phoneCases`);
+      const res = await fetch(
+        `http://${host}:8000/inventory/products/phoneCases`
+      );
       const data = await res.json();
       setCases(data);
       console.log(data);
@@ -56,13 +58,13 @@ export default function Cases() {
       case "price-asc":
         filtered.sort(
           (a, b) =>
-            (a.salePriceILS || a.priceILS) - (b.salePriceILS || b.priceILS)
+            (a.salePriceILS || a.price_ils) - (b.salePriceILS || b.price_ils)
         );
         break;
       case "price-desc":
         filtered.sort(
           (a, b) =>
-            (b.salePriceILS || b.priceILS) - (a.salePriceILS || a.priceILS)
+            (b.salePriceILS || b.price_ils) - (a.salePriceILS || a.price_ils)
         );
         break;
       case "newest":

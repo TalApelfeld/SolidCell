@@ -2,6 +2,8 @@ import { Star, ShoppingCart, Heart } from "lucide-react";
 import { IProductClick, ProductDetailDTO } from "../../types";
 import { useOutletContext } from "react-router";
 import { useCart } from "../../hooks/useCart";
+import useAuth from "../../hooks/useAuth";
+import { useState } from "react";
 
 interface ProductCardProps {
   product: ProductDetailDTO;
@@ -12,19 +14,33 @@ export const ProductCard = ({
   product,
   setClickedProduct,
 }: ProductCardProps) => {
+  const { user } = useAuth();
   const onProductClick = useOutletContext<IProductClick | null>();
   const clickHandler = setClickedProduct ?? onProductClick?.onProductClick;
   const { addToCart } = useCart();
   const hasDiscount =
-    product.salePriceILS && product.salePriceILS < product.priceILS;
+    product.sale_price_ils && product.sale_price_ils < product.price_ils;
 
-  const displayPrice = product.salePriceILS || product.priceILS;
+  const displayPrice = product.sale_price_ils || product.price_ils;
   // console.log(displayPrice);
+  const [itemAdded, setItemAdded] = useState(false);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
     addToCart(product);
   };
+
+  async function addFavourite(product: ProductDetailDTO) {
+    const res = await fetch("http://localhost:8000/inventory/favourites", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ userId: user?.id, sku: product.sku }),
+    });
+
+    if (res.ok) setItemAdded(true);
+  }
 
   return (
     <div
@@ -45,7 +61,7 @@ export const ProductCard = ({
           <div className="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-lg text-xs font-semibold">
             -
             {Math.round(
-              ((product.priceILS - displayPrice) / product.priceILS) * 100
+              ((product.price_ils - displayPrice) / product.price_ils) * 100
             )}
             %
           </div>
@@ -54,9 +70,16 @@ export const ProductCard = ({
         {/* Wishlist Button */}
         <button
           className="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:bg-gray-50 transition-colors opacity-0 group-hover:opacity-100"
-          onClick={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            addFavourite(product);
+          }}
         >
-          <Heart className="w-4 h-4 text-gray-600" />
+          {itemAdded ? (
+            <Heart className="w-4 h-4 text-[#FF2400]" fill="#FF2400" />
+          ) : (
+            <Heart className="w-4 h-4 text-gray-700" />
+          )}
         </button>
       </div>
 
@@ -105,7 +128,7 @@ export const ProductCard = ({
             {hasDiscount && (
               <span className="text-sm text-gray-500 line-through">
                 ₪
-                {product.priceILS.toLocaleString("he-IL", {
+                {product!.price_ils.toLocaleString("he-IL", {
                   style: "currency",
                   currency: "ILS",
                 })}

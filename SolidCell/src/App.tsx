@@ -7,6 +7,7 @@ import LegalPage from "./pages/LegalPages";
 import CategoryPage from "./pages/CategoryPage";
 import Cases from "./pages/Cases";
 import AudioPage from "./pages/AudioPage";
+import Favourites from "./pages/Favourites";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/legal" element={<LegalPage type="returns" />} />
           <Route path="/checkout" element={<CheckoutPage />} />
 
+          <Route path="/favourites" element={<Favourites />} />
           <Route path="/phones" element={<CategoryPage />} />
           <Route path="/cases" element={<Cases />} />
           <Route path="/checkout" element={<CheckoutPage />} />

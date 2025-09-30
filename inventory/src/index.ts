@@ -1,10 +1,11 @@
 import dotenv from "dotenv";
-dotenv.config();
+dotenv.config({
+  path: `.env.${process.env.NODE_ENV}`,
+});
 
 import express from "express";
 import type { Request, Response } from "express";
-import { phonesRouter } from "./Routes/phonesRoutes.js";
-import { phoneCasesRouter } from "./Routes/phoneCasesRoutes.js";
+import { productRouter } from "./Routes/productsRoutes.js";
 import cors from "cors";
 import { createBroker, type Topology } from "./infra/broker.js";
 import { AMQP_URL, EX, Q, RK, SETTINGS } from "./features/topics.js";
@@ -12,6 +13,7 @@ import { makeInventoryPublishers } from "./features/publishers.js";
 import { makeHandlers } from "./features/handlers.js";
 import type { ConsumeMessage } from "amqplib";
 import { hasSeen, markSeen } from "./infra/idempotency.js";
+import { favouritesRouter } from "./Routes/favouritesRoutes.js";
 
 const PORT = Number(process.env.PORT ?? 3002);
 
@@ -67,7 +69,7 @@ async function main() {
     ],
   } as const;
 
-  const { conn, ch, publish } = await createBroker(AMQP_URL, topology);
+  const { conn, ch, publish } = await createBroker(AMQP_URL!, topology);
 
   const pubs = makeInventoryPublishers(publish);
 
@@ -108,7 +110,7 @@ async function main() {
       } else {
         switch (msg?.fields.routingKey) {
           case RK.RESERVE:
-            handlers.reserve(JSON.parse(msg.content.toString()));
+            handlers.reserve(JSON.parse(msg.content.toString()), "1");
             break;
           case RK.RELEASE:
             handlers.release(JSON.parse(msg.content.toString()));
@@ -157,8 +159,8 @@ async function main() {
   //   })
   // );
 
-  app.use("/phones", phonesRouter);
-  app.use("/phoneCases", phoneCasesRouter);
+  app.use("/products", productRouter);
+  app.use("/favourites", favouritesRouter);
 
   app.get("/health", (req, res) => {
     res

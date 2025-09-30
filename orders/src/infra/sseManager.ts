@@ -24,8 +24,9 @@ class SSEManager {
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache",
       Connection: "keep-alive",
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Headers": "Cache-Control",
+      // "Access-Control-Allow-Origin": "*",
+      // "Access-Control-Allow-Headers": "Cache-Control",
+      "X-Accel-Buffering": "no",
     });
 
     // Send initial connection confirmation

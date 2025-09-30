@@ -43,10 +43,14 @@ export const CheckoutPage = () => {
     if (!orderId) return;
 
     const eventSource = new EventSource(
-      `http://localhost:3001/orders/${orderId}/status/stream`
+      `http://localhost:8000/orders/orders/${orderId}/status/stream`
     );
 
-    eventSource.onmessage = (event) => {
+    eventSource.onopen = (ev: Event) => {
+      console.log("connection established with sse");
+    };
+
+    eventSource.onmessage = (event: MessageEvent) => {
       try {
         const data = JSON.parse(event.data);
         console.log(data.status, data.message);
@@ -57,6 +61,11 @@ export const CheckoutPage = () => {
         }
 
         setStep({ status: data.status });
+
+        // ✅ Close connection on final states
+        if (data.status === "fulfilled" || data.status === "cancelled") {
+          eventSource.close();
+        }
       } catch (err) {
         console.error("Error parsing SSE data:", err);
       }
@@ -70,6 +79,10 @@ export const CheckoutPage = () => {
       // setTimeout(() => {
       //   startPolling();
       // }, 3000);
+    };
+
+    return () => {
+      eventSource.close(); // Must close connection!
     };
   }, [orderId]);
 
@@ -132,6 +145,7 @@ export const CheckoutPage = () => {
 
           <div className="space-y-2">
             <h2 className="text-2xl font-bold text-gray-900">ההזמנה התקבלה!</h2>
+            ``
             <p className="text-gray-600">מספר הזמנה: {orderId}</p>
           </div>
 
@@ -166,7 +180,7 @@ export const CheckoutPage = () => {
               <div className="space-y-4 mb-6">
                 {items.map((item) => {
                   const displayPrice =
-                    item.product.salePriceILS || item.product.priceILS;
+                    item.product.sale_price_ils || item.product.price_ils;
 
                   return (
                     <div key={item.product.id} className="flex gap-3">

@@ -18,7 +18,7 @@ export const TopBarPromo = () => {
 
           <div className="flex items-center gap-4">
             <span className="text-xs md:text-sm">
-              קבלת זמן, ויזה, מאסטרקארד, bit
+              קבלת ויזה, מאסטרקארד, bit
             </span>
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4" />

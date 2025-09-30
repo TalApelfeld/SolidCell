@@ -1,6 +1,7 @@
-// payments/infra/db.ts
-import dotenv from "dotenv";
-dotenv.config();
-import { Pool } from "pg";
+// payments / infra / db.ts;
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL! });
+// import dotenv from "dotenv";
+// dotenv.config();
+// import { Pool } from "pg";
+
+// export const pool = new Pool({ connectionString: process.env.DATABASE_URL! });

@@ -37,6 +37,7 @@ export function makeOrchestratorHandlers(publish: Publish) {
     customerId: string;
     items: any;
   }) {
+    logger.info("[ORCH] recived order.created ");
     //// Send SSE update - Step 1: Order processing started
     sendSSEUpdate(
       recivedMsgPayload.orderId,
@@ -61,13 +62,10 @@ export function makeOrchestratorHandlers(publish: Publish) {
       messageId: recivedMsgPayload.orderId,
       correlationId: recivedMsgPayload.orderId,
     });
-
-    logger.info("order.created [ORCH] -> [INVENTORY]", {
-      msgID: recivedMsgPayload.orderId,
-    });
   }
 
   function onInventoryReserved(b: { orderId: string }) {
+    logger.info("[ORCH] recived inventory.reserved ");
     // Send SSE update - Step 2: Inventory reserved
     sendSSEUpdate(
       b.orderId,
@@ -103,6 +101,7 @@ export function makeOrchestratorHandlers(publish: Publish) {
   }
 
   async function onPaymentAuthorized(b: { orderId: string; amount: number }) {
+    logger.info("[ORCH] recived payment.fufilled");
     // Send SSE update - Step 4: Payment successful, order fulfilled
     sendSSEUpdate(
       b.orderId,

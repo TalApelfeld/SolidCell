@@ -48,7 +48,7 @@ export const Cart = ({ isOpen, onClose, onCheckout }: CartProps) => {
               <div className="space-y-4">
                 {items.map((item) => {
                   const displayPrice =
-                    item.product.salePriceILS || item.product.priceILS;
+                    item.product.salePriceILS || item.product.price_ils;
 
                   return (
                     <div

@@ -1,17 +1,18 @@
 //orders/src/index.ts
 import dotenv from "dotenv";
-dotenv.config();
+dotenv.config({ path: `.env.${process.env.NODE_ENV}` });
 import express from "express";
 import cors from "cors";
 import type { Errback, Request, Response, NextFunction } from "express";
 import amqplib from "amqplib";
 import type { ChannelModel, ConfirmChannel, Connection } from "amqplib";
 import { createOrderTx } from "./app/createOrder.js";
-import { runOutboxPublisher } from "./infra/outboxPublisher.js";
+
 import { startOrdersOrchestrator } from "./orchestrator.js";
 import { sseManager } from "./infra/sseManager.js";
 import { pool } from "./infra/db.js";
 import { AMQP_URL } from "./features/topics.js";
+import { runOutboxPublisher } from "./infra/outboxPublisher.js";
 
 const PORT = Number(process.env.PORT ?? 3001);
 
@@ -19,7 +20,7 @@ let conn: ChannelModel;
 export let ch: ConfirmChannel;
 
 async function initRabbit() {
-  conn = await amqplib.connect(AMQP_URL);
+  conn = await amqplib.connect(AMQP_URL!);
   ch = await conn.createConfirmChannel(); // <-- ConfirmChannel
   await ch.assertExchange("orders.events.v1", "topic", {
     durable: true,
@@ -65,15 +66,19 @@ app.post("/orders", async (req, res, next) => {
   try {
     const { customerId, items, formData } = req.body ?? {};
 
-    if (!customerId)
-      return res.status(400).json({ error: "customerId required" });
+    const customer = customerId ?? "guest";
 
-    const { orderId } = await createOrderTx({ customerId, items: items ?? [] });
+    const { orderId } = await createOrderTx({ customer, items: items ?? [] });
 
     res.status(201).json({ orderId });
   } catch (e) {
     next(e);
   }
+});
+
+app.get("/orders", async (req, res) => {
+  const data = await pool.query("SELECT * FROM orders");
+  res.status(200).json({ count: data.rowCount, data: data.rows });
 });
 
 app.get("/health", (req, res) => {

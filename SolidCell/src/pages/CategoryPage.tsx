@@ -20,7 +20,7 @@ export default function CategoryPage() {
 
   async function getPhones() {
     try {
-      const res = await fetch(`http://${host}:8000/inventory/phones`);
+      const res = await fetch(`http://${host}:8000/inventory/products/phones`);
       const data = await res.json();
       setPhones(data);
       console.log(data);
@@ -56,13 +56,13 @@ export default function CategoryPage() {
       case "price-asc":
         filtered.sort(
           (a, b) =>
-            (a.salePriceILS || a.priceILS) - (b.salePriceILS || b.priceILS)
+            (a.salePriceILS || a.price_ils) - (b.salePriceILS || b.price_ils)
         );
         break;
       case "price-desc":
         filtered.sort(
           (a, b) =>
-            (b.salePriceILS || b.priceILS) - (a.salePriceILS || a.priceILS)
+            (b.salePriceILS || b.price_ils) - (a.salePriceILS || a.price_ils)
         );
         break;
       case "newest":

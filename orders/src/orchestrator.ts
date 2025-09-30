@@ -1,4 +1,5 @@
 // orders/src/orchestrator.ts
+////# important to say that this approach of using 'sagas' is called 'Choreography-based sagas' and NOT 'orchestration-based sagas'
 import dotenv from "dotenv";
 import { createBroker, type Topology } from "./infra/broker.js";
 import { AMQP_URL, EX, Q, RK, SETTINGS } from "./features/topics.js";
@@ -48,7 +49,7 @@ export async function startOrdersOrchestrator() {
     ],
   } as const;
 
-  const { conn, ch, publish } = await createBroker(AMQP_URL, topology);
+  const { conn, ch, publish } = await createBroker(AMQP_URL!, topology);
 
   const {
     onOrderCreated,

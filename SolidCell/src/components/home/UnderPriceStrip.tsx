@@ -1,12 +1,17 @@
 import { ArrowLeft } from "lucide-react";
-import { mockProducts } from "../../data/products";
 import { ProductCard } from "../product/ProductCard";
+import { ProductDetailDTO } from "../../types";
 
-export default function UnderPriceStrip() {
-  const underBudgetProducts = mockProducts.filter((product) => {
-    const price = product.salePriceILS || product.priceILS;
+interface IUnderPriceStripProps {
+  products: ProductDetailDTO[];
+}
+
+export default function UnderPriceStrip({ products }: IUnderPriceStripProps) {
+  const underBudgetProducts = products.filter((product) => {
+    const price = product.salePriceILS || product.price_ils;
     return price < 199;
   });
+
   return (
     <div className="bg-yellow-50 py-16">
       <div className="max-w-7xl mx-auto px-4">

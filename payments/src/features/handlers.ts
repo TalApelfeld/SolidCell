@@ -1,6 +1,7 @@
 // payments/features/handlers.ts
 
 import { randomUUID } from "crypto";
+import { logger } from "../logger.js";
 
 export type Publishers = {
   publishAuthorized: (
@@ -25,6 +26,8 @@ export type Publishers = {
 
 // export function makePaymentsHandler(pubs: Publishers) {
 export function handleCharge(pubs: Publishers, cmd: any, corrId: string) {
+  logger.info("[patments] recived charge.payment ");
+
   const ok = cmd.customerId !== "payfail"; // your simulation rule
 
   const evt = {

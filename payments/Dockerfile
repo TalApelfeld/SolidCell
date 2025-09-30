@@ -7,6 +7,7 @@ WORKDIR /app
 # we are already in the 'node_inventory' dir so we copy to root
 COPY package*.json ./
 COPY nodemon.json ./
+COPY .env.production .env.production
 
 # Install all dependencies (including dev dependencies)
 # npm ci is a command designed specifically for automated environments like CI/CD pipelines and Docker builds. 

@@ -3,7 +3,8 @@ import { IProductClick, ProductDetailDTO } from "../../types";
 import { useOutletContext } from "react-router";
 import { useCart } from "../../hooks/useCart";
 import useAuth from "../../hooks/useAuth";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import useFav from "../../hooks/useFav";
 
 interface ProductCardProps {
   product: ProductDetailDTO;
@@ -15,6 +16,8 @@ export const ProductCard = ({
   setClickedProduct,
 }: ProductCardProps) => {
   const { user } = useAuth();
+  const { favourites } = useFav();
+  const [isFavourite, setIsFavourite] = useState(false);
   const onProductClick = useOutletContext<IProductClick | null>();
   const clickHandler = setClickedProduct ?? onProductClick?.onProductClick;
   const { addToCart } = useCart();
@@ -29,6 +32,12 @@ export const ProductCard = ({
     e.stopPropagation();
     addToCart(product);
   };
+
+  useEffect(() => {
+    setIsFavourite(
+      favourites.some((obj: ProductDetailDTO) => obj.sku === product.sku)
+    );
+  }, [favourites]);
 
   async function addFavourite(product: ProductDetailDTO) {
     const res = await fetch("http://localhost:8000/inventory/favourites", {
@@ -76,6 +85,8 @@ export const ProductCard = ({
           }}
         >
           {itemAdded ? (
+            <Heart className="w-4 h-4 text-[#FF2400]" fill="#FF2400" />
+          ) : isFavourite ? (
             <Heart className="w-4 h-4 text-[#FF2400]" fill="#FF2400" />
           ) : (
             <Heart className="w-4 h-4 text-gray-700" />

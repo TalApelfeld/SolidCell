@@ -8,7 +8,7 @@ interface IUnderPriceStripProps {
 
 export default function UnderPriceStrip({ products }: IUnderPriceStripProps) {
   const underBudgetProducts = products.filter((product) => {
-    const price = product.salePriceILS || product.price_ils;
+    const price = product.sale_price_ils || product.price_ils;
     return price < 199;
   });
 

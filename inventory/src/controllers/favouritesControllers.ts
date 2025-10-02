@@ -23,6 +23,7 @@ export async function addFavourite(req: Request, res: Response) {
 
 export async function getFavourites(req: Request, res: Response) {
   const { userId } = req.body;
+
   try {
     const data = await pool.query(
       `SELECT 

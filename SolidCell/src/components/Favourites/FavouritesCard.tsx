@@ -4,6 +4,7 @@ import { IProductClick, ProductDetailDTO } from "../../types";
 import { useCart } from "../../hooks/useCart";
 import { Dispatch, SetStateAction } from "react";
 import useAuth from "../../hooks/useAuth";
+import useFav from "../../hooks/useFav";
 
 interface FavouritesCardProps {
   product: ProductDetailDTO;
@@ -15,13 +16,14 @@ export default function FavouritesCard({
   setProducts,
 }: FavouritesCardProps) {
   const { user } = useAuth();
+  const { updateFavourites } = useFav();
   const onProductClick = useOutletContext<IProductClick | null>();
   //   const clickHandler = setClickedProduct ?? onProductClick?.onProductClick;
   const { addToCart } = useCart();
   const hasDiscount =
-    product.salePriceILS && product.salePriceILS < product.price_ils;
+    product.sale_price_ils && product.sale_price_ils < product.price_ils;
 
-  const displayPrice = product.salePriceILS || product.price_ils;
+  const displayPrice = product.sale_price_ils || product.price_ils;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -36,6 +38,8 @@ export default function FavouritesCard({
       }
     );
     const data = await res.json();
+
+    updateFavourites(data);
 
     if (res.ok) setProducts(data);
   }

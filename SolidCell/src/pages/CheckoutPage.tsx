@@ -13,7 +13,6 @@ interface IOrderStatus {
     | "checkout"
     | "processing"
     | "inventory_reserved"
-    | "payment_processing"
     | "fulfilled"
     | "cancelled";
 }
@@ -88,6 +87,7 @@ export const CheckoutPage = () => {
 
   async function handleCheckoutComplete(data: CheckoutData) {
     const formData = data;
+    console.log(data);
     // In real implementation, this would process payment
 
     // const newOrderNumber = `ORD-${Date.now().toString().slice(-6)}`;
@@ -132,7 +132,22 @@ export const CheckoutPage = () => {
   }
 
   if (step.status === "processing") {
-    return <div className="min-h-screen bg-primary-400">waiting......</div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center ">
+        <h1 className="animate-bounce border-[1px] border-black p-6 rounded-2xl">
+          processing......
+        </h1>
+      </div>
+    );
+  }
+  if (step.status === "inventory_reserved") {
+    return (
+      <div className="min-h-screen flex items-center justify-center ">
+        <h1 className="animate-bounce border-[1px] border-black p-6 rounded-2xl">
+          reserving inventory......
+        </h1>
+      </div>
+    );
   }
 
   if (step.status === "fulfilled") {

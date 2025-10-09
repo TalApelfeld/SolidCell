@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Search, X } from "lucide-react";
 import { ProductDetailDTO } from "../../types";
-import { mockProducts } from "../../data/products";
 import { ProductCard } from "../product/ProductCard";
 
 interface SearchModalProps {
@@ -17,15 +16,13 @@ export const SearchModal = ({
 }: SearchModalProps) => {
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState<string | null>(null);
+  const [products, setProducts] = useState<ProductDetailDTO[]>([]);
   const [results, setResults] = useState<ProductDetailDTO[]>([]);
 
-  async function getEsQuery(query: string) {
-    try {
-      //// inventory endpoint
-      const res = await fetch("http://localhost:3002/");
-    } catch (error) {
-      console.log(error);
-    }
+  async function getProducts() {
+    const res = await fetch("http://localhost:8000/inventory/products");
+    const data = await res.json();
+    setProducts(data.data);
   }
 
   // Update `debouncedQuery` only after 1 second of no typing
@@ -41,14 +38,12 @@ export const SearchModal = ({
   }, [query]);
 
   useEffect(() => {
-    if (debouncedQuery) {
-      getEsQuery(debouncedQuery);
-    }
-  }, [debouncedQuery]);
+    getProducts();
+  }, []);
 
   useEffect(() => {
     if (query.length >= 2) {
-      const filtered = mockProducts.filter(
+      const filtered = products.filter(
         (product) =>
           product.title.toLowerCase().includes(query.toLowerCase()) ||
           product.brand.toLowerCase().includes(query.toLowerCase()) ||
@@ -56,6 +51,7 @@ export const SearchModal = ({
             tag.toLowerCase().includes(query.toLowerCase())
           )
       );
+      console.log(filtered);
       setResults(filtered);
     } else {
       setResults([]);

@@ -15,6 +15,7 @@ export default function HomePage() {
       const res = await fetch("http://localhost:8000/inventory/products");
       const data = await res.json();
       setProducts(data.data);
+      console.log(data.data);
     } catch (error) {
       console.log(error);
     }

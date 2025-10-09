@@ -68,7 +68,11 @@ app.post("/orders", async (req, res, next) => {
 
     const customer = customerId ?? "guest";
 
-    const { orderId } = await createOrderTx({ customer, items: items ?? [] });
+    const { orderId } = await createOrderTx({
+      customer,
+      items: items ?? [],
+      formData: formData ?? {},
+    });
 
     res.status(201).json({ orderId });
   } catch (e) {

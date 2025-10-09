@@ -9,8 +9,8 @@ export interface OrderStatusUpdate {
     | "payment_processing"
     | "fulfilled"
     | "cancelled";
-  step: number;
-  totalSteps: number;
+  step?: number;
+  totalSteps?: number;
   message: string;
   timestamp: string;
 }

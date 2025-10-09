@@ -4,8 +4,30 @@ import { pool, supabase } from "../infra/db.js";
 import { randomUUID } from "crypto";
 import { logger } from "../logger.js";
 
+interface ICheckoutData {
+  shipping_method: "courier" | "locker";
+  address: {
+    city: string;
+    street: string;
+    number: string;
+    apt: string;
+    // zip: string;
+  };
+  payment: {
+    method: "card" | "bit";
+    installments: number;
+  };
+  agreed_to_terms: boolean;
+  agreed_to_privacy: boolean;
+  agreed_to_returns: boolean;
+}
+
 //// local postgres approach
-export async function createOrderTx(input: { customer: string; items: any[] }) {
+export async function createOrderTx(input: {
+  customer: string;
+  items: any[];
+  formData: ICheckoutData;
+}) {
   const client = await pool.connect();
 
   try {
@@ -14,10 +36,21 @@ export async function createOrderTx(input: { customer: string; items: any[] }) {
     const orderId = randomUUID();
     const messageId = randomUUID();
 
-    await client.query("INSERT INTO orders (id, customer_id) VALUES ($1, $2)", [
-      orderId,
-      input.customer,
-    ]);
+    await client.query(
+      `INSERT INTO orders 
+      (id, customer_id, shipping_method, address, payment, agreed_to_terms, agreed_to_privacy, agreed_to_returns) 
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [
+        orderId,
+        input.customer,
+        input.formData.shipping_method,
+        input.formData.address,
+        input.formData.payment,
+        input.formData.agreed_to_terms,
+        input.formData.agreed_to_privacy,
+        input.formData.agreed_to_returns,
+      ]
+    );
 
     logger.info("order stored in TABLE (orders) ");
 

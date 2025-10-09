@@ -2,21 +2,21 @@ import React, { useState } from "react";
 import { CreditCard, MapPin, Truck, Package } from "lucide-react";
 
 export interface CheckoutData {
-  shippingMethod: "courier" | "locker";
+  shipping_method: "courier" | "locker";
   address: {
     city: string;
     street: string;
     number: string;
     apt: string;
-    zip: string;
+    // zip: string;
   };
   payment: {
     method: "card" | "bit";
     installments: number;
   };
-  agreedToTerms: boolean;
-  agreedToPrivacy: boolean;
-  agreedToReturns: boolean;
+  agreed_to_terms: boolean;
+  agreed_to_privacy: boolean;
+  agreed_to_returns: boolean;
 }
 
 interface CheckoutFormProps {
@@ -26,21 +26,21 @@ interface CheckoutFormProps {
 
 export const CheckoutForm = ({ onComplete, totalPrice }: CheckoutFormProps) => {
   const [formData, setFormData] = useState<CheckoutData>({
-    shippingMethod: "courier",
+    shipping_method: "courier",
     address: {
       city: "",
       street: "",
       number: "",
       apt: "",
-      zip: "",
+      // zip: "",
     },
     payment: {
       method: "card",
       installments: 1,
     },
-    agreedToTerms: false,
-    agreedToPrivacy: false,
-    agreedToReturns: false,
+    agreed_to_terms: false,
+    agreed_to_privacy: false,
+    agreed_to_returns: false,
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -49,9 +49,9 @@ export const CheckoutForm = ({ onComplete, totalPrice }: CheckoutFormProps) => {
   };
 
   const canSubmit =
-    formData.agreedToTerms &&
-    formData.agreedToPrivacy &&
-    formData.agreedToReturns &&
+    formData.agreed_to_terms &&
+    formData.agreed_to_privacy &&
+    formData.agreed_to_returns &&
     formData.address.city &&
     formData.address.street &&
     formData.address.number;
@@ -74,18 +74,18 @@ export const CheckoutForm = ({ onComplete, totalPrice }: CheckoutFormProps) => {
                 type="radio"
                 name="shipping"
                 value="courier"
-                checked={formData.shippingMethod === "courier"}
+                checked={formData.shipping_method === "courier"}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    shippingMethod: e.target.value as "courier" | "locker",
+                    shipping_method: e.target.value as "courier" | "locker",
                   })
                 }
                 className="absolute top-4 right-4"
               />
               <div
                 className={`p-4 border-2 rounded-xl cursor-pointer transition-all ${
-                  formData.shippingMethod === "courier"
+                  formData.shipping_method === "courier"
                     ? "border-blue-500 bg-blue-50"
                     : "border-gray-200 hover:border-gray-300"
                 }`}
@@ -103,18 +103,18 @@ export const CheckoutForm = ({ onComplete, totalPrice }: CheckoutFormProps) => {
                 type="radio"
                 name="shipping"
                 value="locker"
-                checked={formData.shippingMethod === "locker"}
+                checked={formData.shipping_method === "locker"}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    shippingMethod: e.target.value as "courier" | "locker",
+                    shipping_method: e.target.value as "courier" | "locker",
                   })
                 }
                 className="absolute top-4 right-4"
               />
               <div
                 className={`p-4 border-2 rounded-xl cursor-pointer transition-all ${
-                  formData.shippingMethod === "locker"
+                  formData.shipping_method === "locker"
                     ? "border-blue-500 bg-blue-50"
                     : "border-gray-200 hover:border-gray-300"
                 }`}
@@ -321,9 +321,12 @@ export const CheckoutForm = ({ onComplete, totalPrice }: CheckoutFormProps) => {
             <label className="flex items-start gap-3 cursor-pointer">
               <input
                 type="checkbox"
-                checked={formData.agreedToTerms}
+                checked={formData.agreed_to_terms}
                 onChange={(e) =>
-                  setFormData({ ...formData, agreedToTerms: e.target.checked })
+                  setFormData({
+                    ...formData,
+                    agreed_to_terms: e.target.checked,
+                  })
                 }
                 className="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
               />
@@ -338,11 +341,11 @@ export const CheckoutForm = ({ onComplete, totalPrice }: CheckoutFormProps) => {
             <label className="flex items-start gap-3 cursor-pointer">
               <input
                 type="checkbox"
-                checked={formData.agreedToPrivacy}
+                checked={formData.agreed_to_privacy}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    agreedToPrivacy: e.target.checked,
+                    agreed_to_privacy: e.target.checked,
                   })
                 }
                 className="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
@@ -358,11 +361,11 @@ export const CheckoutForm = ({ onComplete, totalPrice }: CheckoutFormProps) => {
             <label className="flex items-start gap-3 cursor-pointer">
               <input
                 type="checkbox"
-                checked={formData.agreedToReturns}
+                checked={formData.agreed_to_returns}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    agreedToReturns: e.target.checked,
+                    agreed_to_returns: e.target.checked,
                   })
                 }
                 className="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"

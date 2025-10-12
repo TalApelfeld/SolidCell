@@ -78,19 +78,28 @@ SolidCell targets developers, students and teams who want to deepen their unders
 
 ### High-Level System Architecture
 
+### High‑Level System Architecture
 ```
-                      +------------+      HTTPS      +--------+      AMQP       +-----------+
-        React/Vite    |  Browser   |  <------------> | NGINX  | <-----------> | RabbitMQ  |
-        Front-end     +------------+                 | gateway|                 +-----------+
-            |                                        +--------+                      |
-            | HTTP                                     |                              |
-            v                                         v                              v
-        +--------+  +-----------+  +-----------+  +-------------+  +------------+  +-----------+
-        |  Auth  |  | Inventory |  |   Orders  |  |  Payments   |  | Notifications|  |  Logs   |
-        +--------+  +-----------+  +-----------+  +-------------+  +------------+  +-----------+
-             |            |              |               |               |               |
-             |  PostgreSQL/Supabase      |               |               |               |
-             +------>  phones & phone_cases tables  -----+---------------+---------------+
+
+                +-----------+      HTTPS       +---------+
+  React/Vite    |  Browser  |  <-------------> |  NGINX  |
+  Front‑end     +-----------+                  | Gateway |
+                    |                          +---------+
+                    | HTTP/AMQP                    |
+                    v                              v
+                +----------------+  AMQP        +-----------+
+                |   RabbitMQ     | <----------> |  Broker   |
+                +----------------+              +-----------+
+                     |                              |
+                     |                              |
+                     v                              v
+      +--------+   +-----------+   +-----------+   +-------------+   +--------------+   +---------+
+      |  Auth  |   | Inventory |   |  Orders   |   |   Payments  |   | Notifications|   |  Logs  |
+      +--------+   +-----------+   +-----------+   +-------------+   +--------------+   +---------+
+          |              |               |               |                  |               |
+          |    PostgreSQL/Supabase       |               |                  |               |
+          +-----> phones & phone_cases tables -----------+------------------+---------------+
+
 ```
 
 ### Service Descriptions
@@ -398,6 +407,7 @@ During development we encountered several challenges and made design choices to 
 ---
 
 Thanks for exploring **SolidCell**! We hope this project inspires you to build scalable, event-driven systems and provides a strong foundation for your own e-commerce applications.
+
 
 
 

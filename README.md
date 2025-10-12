@@ -11,19 +11,19 @@ SolidCell is a **micro-services e-commerce platform** for selling cellphones and
 
 ## Screenshots
 
-| Home Page | Cases Page |
+| Home Page | Phones Category |
 | ------------------------------------------------- | --------------------------------------------------- |
 | ![Home page screenshot](https://github.com/user-attachments/assets/8a9a1675-6046-4dcb-8f81-b805bc2f5e0a) | ![Cases page screenshot](https://github.com/user-attachments/assets/83d67195-dfa2-429c-bf00-4229386e75c2) |
 
 | Cart | Favourites |
 | ------------------------------------------------- | --------------------------------------------------- |
-| ![Cart screenshot](https://github.com/user-attachments/assets/1d82fe05-4e88-4315-9faf-59214178201e) | ![Favourites screenshot](https://github.com/user-attachments/assets/64d3661e-8617-479b-ac47-242fff479ff8) |
+| ![Favourites screenshot](https://github.com/user-attachments/assets/64d3661e-8617-479b-ac47-242fff479ff8) |  |
 
 | Checkout | Search |
 | ------------------------------------------------- | --------------------------------------------------- |
-| ![Checkout screenshot](https://github.com/user-attachments/assets/ba94d23a-d642-4fbb-8420-dd43d2f06a3e) | ![Search screenshot](https://github.com/user-attachments/assets/bde1ab31-b94e-4ab2-9bd8-cb8be47eda1e) |
+| ![Checkout screenshot](https://github.com/user-attachments/assets/1e74c13e-5325-47e1-9c28-c03c55ae2403) | ![Search screenshot](https://github.com/user-attachments/assets/bde1ab31-b94e-4ab2-9bd8-cb8be47eda1e) |
 
-| Product Modal | Phones Category |
+| Product Modal |  |
 | ------------------------------------------------- | --------------------------------------------------- |
 | ![Product Modal screenshot](https://github.com/user-attachments/assets/ffd17683-4161-493b-a9c1-5fdd58a16bed) | ![Phones Category screenshot](https://github.com/user-attachments/assets/d3e9dfcd-51ba-49f8-8574-9a1ff36b24b6) |
 
@@ -398,6 +398,7 @@ During development we encountered several challenges and made design choices to 
 ---
 
 Thanks for exploring **SolidCell**! We hope this project inspires you to build scalable, event-driven systems and provides a strong foundation for your own e-commerce applications.
+
 
 
 

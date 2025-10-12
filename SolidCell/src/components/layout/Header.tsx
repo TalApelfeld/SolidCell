@@ -17,6 +17,7 @@ export const Header = ({ onCartClick, onSearchClick }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const itemCount = getItemCount();
   const { login, logout, user } = useAuth();
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   return (
     <header className="bg-white shadow-md sticky top-0 z-20">
@@ -47,11 +48,16 @@ export const Header = ({ onCartClick, onSearchClick }: HeaderProps) => {
           <nav className="hidden md:flex items-center space-x-8">
             {categories.map((category) => (
               <NavLink
+                onClick={() => setSelectedCategory(category.id)}
                 to={category.url}
                 key={category.id}
-                className="text-gray-700 hover:text-primary-600 font-medium
+                className={`text-gray-700 ${
+                  selectedCategory === category.id
+                    ? "text-primary-600 underline underline-offset-4"
+                    : ""
+                } hover:text-primary-600 font-medium
                 transition-colors duration-200 hover:underline
-                underline-offset-4"
+                underline-offset-4`}
               >
                 {category.name}
               </NavLink>

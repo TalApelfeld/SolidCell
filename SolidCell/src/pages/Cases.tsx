@@ -58,13 +58,15 @@ export default function Cases() {
       case "price-asc":
         filtered.sort(
           (a, b) =>
-            (a.salePriceILS || a.price_ils) - (b.salePriceILS || b.price_ils)
+            (a.sale_price_ils || a.price_ils) -
+            (b.sale_price_ils || b.price_ils)
         );
         break;
       case "price-desc":
         filtered.sort(
           (a, b) =>
-            (b.salePriceILS || b.price_ils) - (a.salePriceILS || a.price_ils)
+            (b.sale_price_ils || b.price_ils) -
+            (a.sale_price_ils || a.price_ils)
         );
         break;
       case "newest":

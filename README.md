@@ -13,7 +13,7 @@ SolidCell is a **micro-services e-commerce platform** for selling cellphones and
 
 | Home Page                                         | Cases Page                                          |
 | ------------------------------------------------- | --------------------------------------------------- |
-| ![Home page screenshot](docs/home-screenshot.png(https://github.com/user-attachments/assets/8a9a1675-6046-4dcb-8f81-b805bc2f5e0a)) | ![Cases page screenshot](docs/cases-screenshot.png) |
+| ![Home page screenshot](https://github.com/user-attachments/assets/8a9a1675-6046-4dcb-8f81-b805bc2f5e0a) | ![Cases page screenshot](docs/cases-screenshot.png) |
 
 ## Quick Start
 
@@ -386,5 +386,6 @@ During development we encountered several challenges and made design choices to 
 ---
 
 Thanks for exploring **SolidCell**! We hope this project inspires you to build scalable, event-driven systems and provides a strong foundation for your own e-commerce applications.
+
 
 
